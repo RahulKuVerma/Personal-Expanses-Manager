@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Personal Expense Manager</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="white" opacity="0.06"/>
+          <path d="M6 12h12M12 6v12" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <h1>Personal Expense Manager</h1>
+          <p class="subtitle">Track — Visualize — Export</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button id="export-csv-top" class="btn ghost">Export CSV</button>
+        <button id="clear-all-top" class="btn danger">Clear All</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Outer rectangle container to create symmetric rectangular page look -->
+  <div class="page-rect">
+    <main class="wrap">
+      <aside class="left-panel">
+        <div class="card totals-card">
+          <h3>Totals</h3>
+          <div class="totals-grid">
+            <div class="stat">
+              <div class="label">Today</div>
+              <div class="value" id="total-today">₹0.00</div>
+            </div>
+            <div class="stat">
+              <div class="label">This Month</div>
+              <div class="value" id="total-month">₹0.00</div>
+            </div>
+            <div class="stat">
+              <div class="label">This Year</div>
+              <div class="value" id="total-year">₹0.00</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card form-card">
+          <h3>Add Expense</h3>
+          <form id="expense-form" autocomplete="off">
+            <div class="field">
+              <label for="title">Title</label>
+              <input id="title" type="text" placeholder="e.g. Groceries" required />
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="amount">Amount (₹)</label>
+                <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required />
+              </div>
+              <div class="field">
+                <label for="category">Category</label>
+                <select id="category">
+                  <option>Food</option>
+                  <option>Transport</option>
+                  <option>Shopping</option>
+                  <option>Bills</option>
+                  <option>Entertainment</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="date">Date</label>
+              <input id="date" type="date" required />
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="save-btn" class="btn primary">Add Expense</button>
+              <button type="button" id="clear-all" class="btn ghost">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card filters-card">
+          <h3>Filters</h3>
+          <div class="field">
+            <label for="filter-category">Category</label>
+            <select id="filter-category">
+              <option value="all">All</option>
+              <option>Food</option>
+              <option>Transport</option>
+              <option>Shopping</option>
+              <option>Bills</option>
+              <option>Entertainment</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="filter-from">From</label>
+              <input id="filter-from" type="date" />
+            </div>
+            <div class="field">
+              <label for="filter-to">To</label>
+              <input id="filter-to" type="date" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button id="apply-filter" class="btn primary ghost">Apply</button>
+            <button id="reset-filter" class="btn ghost">Reset</button>
+          </div>
+
+          <div class="summary">
+            <div>Total: <strong id="total-exp">₹0.00</strong></div>
+            <div>Count: <strong id="count-exp">0</strong></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="right-panel">
+        <div class="card list-card">
+          <div class="list-header">
+            <h3>Expenses</h3>
+            <div class="small-actions">
+              <button id="export-csv" class="btn ghost">Export</button>
+            </div>
+          </div>
+          <div id="expenses-list" class="expenses-list"></div>
+        </div>
+
+        <div class="card charts-grid">
+          <div class="chart-card">
+            <h4>Spending by Category (30d)</h4>
+            <div class="chart-wrap">
+              <canvas id="catChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <h4>Daily Expenses (30d) — Click a bar to filter</h4>
+            <div class="chart-wrap tall">
+              <canvas id="dateBarChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div>Built with ❤️ — Personal Expense Manager by Rahul Kumar Verma</div>
+    <div class="foot-small">Tip: click bars to filter by date • Export CSV to save records</div>
+  </footer>
+
+  <!-- App script -->
+  <script src="script.js"></script>
+</body>
+</html>
